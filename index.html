@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>센트럴 평면·3D v13</title>
+<title>센트럴 평면·3D v15</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@900&display=swap">
 <style>
 :root{--bg:#F5F0E8;--card:#FFFDF8;--ink:#2A211B;--sub:#76675B;--line:#E2D7C7;--accent:#B8643C}
@@ -47,8 +47,8 @@ td:last-child{text-align:right;color:var(--ink);font-weight:700}
 <main>
 <header>
 <small>AFRICA FARM · 더현대 서울 B2 CENTRAL · 12.31(목) – 1.6(수)</small>
-<h1>기둥 섬 · 스케치 반영 · v13</h1>
-<p class="lead">사용자 스케치(12/6) 반영: 기둥을 ㄷ자로 감싼 섬(왼쪽 계산 · 오른쪽 포장 받는 곳, 기둥 둘레 직원 통로), 섬 앞 피규어 + 화분 테이블 2개, 메인 통로 쪽 입체 로고 4m, 양옆 흰 3단 렉, 지하철 쪽 대품 진열대. <a href="renders.html">Blender 렌더 →</a> · 이전 판: <a href="v9.html">v9</a> · <a href="v8.html">v8</a> · <a href="v7.html">v7</a></p>
+<h1>흰 렉 · 섬 앞 계산/포장 · v15</h1>
+<p class="lead">집기는 전부 아농 팝업 흰 철제 렉. 기둥을 감싼 섬(앞 가로 열 = 계산 | 포장, 양옆 = 픽업대, 뒤 = 대품 렉, 기둥 둘레 직원 통로, 직원 출입구 1개), 섬 앞 피규어 + 화분 렉 2열, 메인 통로 쪽 입체 로고 4m(화분 없음), 양옆 흰 렉. <a href="renders.html">Blender 렌더 →</a> · 이전 판: <a href="v13.html">v13</a> · <a href="v9.html">v9</a> · <a href="v8.html">v8</a></p>
 </header>
 <div class="tabs" id="tabs"></div>
 
@@ -76,46 +76,47 @@ td:last-child{text-align:right;color:var(--ink);font-weight:700}
 
 <script>
 //PLAN-START
-// v13 (사용자 스케치 IMG_6247, 12/6): 기둥을 ㄷ자로 감싼 섬. 왼쪽 팔 = 계산, 오른쪽 팔 = 포장(받는 곳) — 둘 다 옆 통로를 향함.
-// 섬 앞면(메인 쪽) = 낮은 진열 선반, 뒷면(지하철 쪽) = 대품 진열대. 기둥 둘레는 직원이 한 바퀴 도는 통로.
-// 섬 앞 가운데 테이블 2개 = 피규어 + 화분. 메인 통로 가장자리 = 입체 로고 4m. 양옆 = 흰 렉(끝은 비워 출입).
+// v15 (사용자 수정: 로고 위 화분 빼기, 피규어+화분 흰 렉 2열을 섬 앞 원래 자리로) / v14 (아농 팝업 흰 렉 사진 기준): 집기는 전부 흰 철제 렉(나무 선반 없음).
+// 섬 앞 가로 열 = 계산(왼쪽 반) + 포장(오른쪽 반), 섬 양옆 = 픽업대, 섬 뒤 = 대품 렉(지하철 쪽), 기둥 둘레 = 직원 통로, 왼쪽 뒤 모서리 = 직원 나가는 구멍.
 // 평면 좌표(m): x 0→8.1 (메인 통로에서 볼 때 왼→오), y 0 = 메인 통로(기둥에서 4,473) → 7.1 = 지하철 쪽(기둥에서 1,527)
 const W=8.1, D=7.1;
 const COL={x0:3.5,x1:4.6,y0:4.473,y1:5.573};
-const RING={front:.6,side:.7,back:.6};   // 기둥 둘레 직원 통로
-const CD=.6, FD=.4;                      // 계산·포장 카운터 깊이, 앞면 진열 선반 깊이
+const RING={front:.6,side:.7,back:.6};
+const CD=.45, PD=.45, RACK_D=.45;        // 계산·포장 렉 깊이, 픽업 렉 깊이, 흰 렉 깊이 (사진 기준 가정, 실측 필요)
+const EXIT=.57;                         // 직원 나가는 구멍 (왼쪽 뒤 모서리)
 const IN={x0:COL.x0-RING.side,x1:COL.x1+RING.side,y0:COL.y0-RING.front,y1:COL.y1+RING.back};
-const ISLAND={x0:IN.x0-CD,x1:IN.x1+CD,y0:IN.y0-FD,y1:D};
+const ISLAND={x0:IN.x0-PD,x1:IN.x1+PD,y0:IN.y0-CD,y1:D};
 const STAFF=IN;
-const RACK_D=.4; // 흰 렉 깊이 가정 (아농 팝업 렉 실측 필요)
 const KIND={
- counter:{fill:'#C89F72',name:'계산 카운터 0.95m (옆 통로 향함, 앞판 로고)'},
- pack:{fill:'#FFFFFF',name:'포장 카운터 0.9m (받는 곳)'},
- shelf:{fill:'#F2E6C9',name:'섬 앞면 낮은 진열 선반'},
- hero:{fill:'#8C6A4A',name:'대품 진열대 (지하철 쪽을 향함)'},
- table:{fill:'#E8D9B5',name:'피규어 + 화분 테이블'},
- rack:{fill:'#FBFAF7',name:'흰 렉 (아농 팝업 렉)'},
- letters:{fill:'#FFFDF8',name:'입체 로고 4m'},
+ counter:{fill:'#F3E4CF',name:'계산 (흰 렉 + 상판)'},
+ pack:{fill:'#FBE3CC',name:'포장 (흰 렉 + 상판)'},
+ pick:{fill:'#FFF4D6',name:'픽업대 (흰 렉)'},
+ hero:{fill:'#E6EEE2',name:'대품 렉 (흰 렉 2단, 지하철 쪽)'},
+ rack:{fill:'#FFFFFF',name:'흰 렉 (아농 팝업 렉, 3단 + 위 선반)'},
+ fig:{fill:'#EEF2F7',name:'피규어 + 화분 (흰 렉 0.75m)'},
+ letters:{fill:'#FFFDF8',name:'입체 로고 (낮은 흰 렉 위)'},
 };
+const MID=4.05;
 const COMMON=[
- {k:'counter',x0:ISLAND.x0,x1:IN.x0,y0:ISLAND.y0,y1:IN.y1,h:.95,label:'계산',vert:true,face:'L'},
- {k:'pack',x0:IN.x1,x1:ISLAND.x1,y0:ISLAND.y0,y1:IN.y1,h:.9,label:'포장 (받는 곳)',vert:true,face:'R'},
- {k:'shelf',x0:IN.x0,x1:IN.x1,y0:ISLAND.y0,y1:IN.y0,h:.8,label:'낮은 진열 (꽃 핀 오소나)'},
- {k:'hero',x0:ISLAND.x0,x1:ISLAND.x1,y0:IN.y1,y1:D,h:1.2,label:'대품 진열대 → 지하철 쪽'},
- {k:'table',x0:2.2,x1:3.45,y0:1.773,y1:2.273,h:.75,label:'피규어 + 화분'},
- {k:'table',x0:4.65,x1:5.9,y0:1.773,y1:2.273,h:.75,label:'피규어 + 화분'},
- {k:'rack',x0:0,x1:RACK_D,y0:1.0,y1:6.1,h:1.2,label:'흰 렉 5.1m · 선물 세트',vert:true},
- {k:'rack',x0:W-RACK_D,x1:W,y0:1.0,y1:6.1,h:1.2,label:'흰 렉 5.1m · 입문 트레이',vert:true},
- {k:'letters',x0:2.05,x1:6.05,y0:.1,y1:.5,h:.8,label:'🌳 AFRICA FARM (입체 로고 4m)',ls:2},
+ {k:'counter',x0:ISLAND.x0,x1:MID,y0:ISLAND.y0,y1:IN.y0,h:.9,label:'계산',face:'F'},
+ {k:'pack',x0:MID,x1:ISLAND.x1,y0:ISLAND.y0,y1:IN.y0,h:.9,label:'포장',face:'F'},
+ {k:'pick',x0:ISLAND.x0,x1:IN.x0,y0:IN.y0,y1:IN.y1-EXIT,h:.9,label:'픽업',vert:true},
+ {k:'pick',x0:IN.x1,x1:ISLAND.x1,y0:IN.y0,y1:IN.y1,h:.9,label:'픽업',vert:true},
+ {k:'hero',x0:ISLAND.x0,x1:ISLAND.x1,y0:IN.y1,y1:D,h:1.35,label:'대품 렉 → 지하철 쪽'},
+ {k:'rack',x0:0,x1:RACK_D,y0:1.0,y1:6.1,h:1.35,label:'흰 렉 5.1m · 선물 세트',vert:true},
+ {k:'rack',x0:W-RACK_D,x1:W,y0:1.0,y1:6.1,h:1.35,label:'흰 렉 5.1m · 입문 트레이',vert:true},
+ {k:'fig',x0:2.2,x1:3.45,y0:1.7,y1:2.15,h:.75,label:'피규어 + 화분'},
+ {k:'fig',x0:4.65,x1:5.9,y0:1.7,y1:2.15,h:.75,label:'피규어 + 화분'},
+ {k:'letters',x0:2.05,x1:6.05,y0:.1,y1:.5,h:.9,label:'🌳 AFRICA FARM · 입체 로고 4m'},
 ];
-const VARIANTS={n:{tab:'v13 스케치 반영',title:'v13 · 기둥을 ㄷ자로 감싼 섬 (스케치 반영)',items:[],
-  idea:'기둥을 ㄷ자로 감싼 섬. 왼쪽 팔 = 계산, 오른쪽 팔 = 포장(받는 곳), 둘 다 옆 통로를 향함. 기둥 둘레는 직원이 한 바퀴 도는 통로. 섬 앞면은 낮은 꽃 진열, 뒷면은 지하철 쪽 대품 진열대. 섬 앞에 피규어 + 화분 테이블 2개, 메인 통로 쪽에 입체 로고 4m, 양옆 흰 3단 렉.',
-  pro:['직원이 기둥 둘레로 계산·포장·대품 사이를 오감','계산 줄(왼쪽)과 포장 받기(오른쪽)가 나뉨','메인 통로 정면 = 입체 로고 + 피규어 테이블'],
-  con:['기둥 둘레 통로 0.6~0.7m (엇갈리기 좁음)','흰 렉 깊이 0.4m 가정 (더 깊으면 계산 앞 1.8m 부족)','직원 출입은 카운터 상판 여닫이 가정'],
+const VARIANTS={n:{tab:'v15 흰 렉',title:'v15 · 흰 렉 · 섬 앞 계산/포장 · 양옆 픽업 · 피규어 2열',items:[],
+  idea:'집기는 전부 아농 팝업 때 쓴 흰 철제 렉(3단 + 위 선반). 기둥을 감싼 섬: 앞 가로 열 = 계산(왼쪽 반) + 포장(오른쪽 반), 양옆 = 픽업대, 뒤 = 대품 렉(지하철 쪽), 기둥 둘레 = 직원 통로, 왼쪽 뒤 = 직원 출입구. 섬 앞 피규어 + 화분 렉 2열, 메인 통로 쪽 입체 로고 4m(화분 없음), 양옆 흰 렉 5.1m.',
+  pro:['집기가 한 종류(흰 렉)라 통일감 + 기존 자산 재사용','계산 → 포장 → 양옆 픽업으로 흐름이 한 방향','메인 통로 정면 = 입체 로고 + 피규어 렉'],
+  con:['계산·포장 앞 ↔ 피규어 렉 1.27m (가이드 1.8m, MD 확인)','렉 깊이 0.45m 가정 (실측 필요)','기둥 둘레 직원 통로 0.6m'],
   photo:'메인 통로에서 입체 로고 정면'}};
-function clearOf(v){return [['계산·포장 카운터 앞 (옆 통로)',ISLAND.x0-RACK_D,1.8],['기둥 둘레 직원 통로 (앞/옆/뒤)',Math.min(RING.front,RING.side,RING.back),.6],
-  ['섬 앞면 ↔ 가운데 테이블',ISLAND.y0-2.273,1.2],['가운데 테이블 ↔ 로고',1.773-.5,1.2],['가운데 테이블 사이',4.65-3.45,1.2],
-  ['테이블 ↔ 렉',2.2-RACK_D,1.2],['메인 쪽 입구 (렉 끝 ↔ 로고)',2.05-RACK_D,1.2]]}
+function clearOf(v){return [['계산·포장 앞 ↔ 피규어 렉 (가이드 1.8, MD 확인)',ISLAND.y0-2.15,1.2],['피규어 렉 ↔ 로고',1.7-.5,1.2],['피규어 렉 사이',4.65-3.45,1.2],['픽업대 앞 (옆 통로)',ISLAND.x0-RACK_D,1.8],
+  ['기둥 둘레 직원 통로',Math.min(RING.front,RING.side,RING.back),.6],['직원 나가는 구멍',EXIT,.55],
+  ['메인 쪽 입구 (렉 ↔ 로고)',2.05-RACK_D,1.2]]}
 const OUTLETS=[[1.7,6.72],[6.4,6.72],[3.08,5.04],[5.07,5.04],[3.08,.64],[5.07,.64],[.38,2.27]];
 function planSVG(v){
  const items=COMMON.concat(VARIANTS[v].items);
@@ -132,25 +133,30 @@ function planSVG(v){
  o+=r(IN.x0,IN.x1,IN.y0,IN.y1,'fill="#EADFCF" stroke="#8C6A4A" stroke-dasharray="6 4"');
  o+=`<rect x="${X(COL.x0-.37)}" y="${Y(COL.y1+.37)}" width="${(COL.x1-COL.x0+.74)*S}" height="${(COL.y1-COL.y0+.74)*S}" rx="10" fill="none" stroke="#8C6A4A" stroke-width="2" stroke-dasharray="2 5"/>`;
  o+=t(X(4.05),Y(IN.y0+.28),'직원 한 바퀴 (0.6~0.7m)','text-anchor="middle" font-size="11" fill="#76675B"');
- items.forEach(it=>{const f=KIND[it.k].fill;o+=r(it.x0,it.x1,it.y0,it.y1,`fill="${f}" stroke="${it.k==='rack'?'#9A9086':'#5A4636'}" stroke-width="${it.k==='letters'?2:1.2}"`);
-  if(!it.label)return;const cx=X(it.lx??(it.x0+it.x1)/2),cy=Y(it.ly??(it.y0+it.y1)/2)+4,fc=(it.k==='plinth'||it.k==='hero')?'#FFF':'#2A211B';
+ items.forEach(it=>{const f=KIND[it.k].fill;o+=r(it.x0,it.x1,it.y0,it.y1,`fill="${f}" stroke="#8A8F96" stroke-width="${it.k==='letters'?2:1.2}"`);
+  if(!it.label)return;const cx=X(it.lx??(it.x0+it.x1)/2),cy=Y(it.ly??(it.y0+it.y1)/2)+4,fc='#2A211B';
   const fs=it.k==='letters'?13:((it.x1-it.x0)<1.2?10:12);const fw=it.k==='letters'?900:700;
   o+=it.vert?t(cx,cy,it.label,`text-anchor="middle" font-size="12" font-weight="700" fill="${fc}" transform="rotate(-90 ${cx} ${cy-4})"`)
    :t(cx,cy,it.label,`text-anchor="middle" font-size="${fs}" font-weight="${fw}" fill="${fc}"${it.ls?` letter-spacing="${it.ls}"`:''}`);
   if(it.logo)o+=`<line x1="${X(it.x0)+6}" y1="${Y(it.y1)+3}" x2="${X(it.x1)-6}" y2="${Y(it.y1)+3}" stroke="#C9452F" stroke-width="5"/>`;
-  if(it.face){const fx=it.face==='L'?X(it.x0)+3:X(it.x1)-3;o+=`<line x1="${fx}" y1="${Y(it.y1)+6}" x2="${fx}" y2="${Y(it.y0)-6}" stroke="#C9452F" stroke-width="5"/>`}});
+  if(it.face)o+=`<line x1="${X(it.x0)+6}" y1="${Y(it.y0)-3}" x2="${X(it.x1)-6}" y2="${Y(it.y0)-3}" stroke="#C9452F" stroke-width="5"/>`});
  o+=r(COL.x0,COL.x1,COL.y0,COL.y1,'fill="#B9C2CA" stroke="#2A211B" stroke-width="2"')+t(X(4.05),Y((COL.y0+COL.y1)/2)+4,'기둥','text-anchor="middle" font-size="12" font-weight="700"');
  OUTLETS.forEach(([x,y])=>{o+=`<circle cx="${X(x)}" cy="${Y(y)}" r="6" fill="#fff" stroke="#D2452F" stroke-width="2.5"/>`});
  // 동선: 초록 = 들어와 고르고 결제, 주황 = 같은 카운터에서 포장 받아 나감
  const pg=d=>`<path d="${d}" fill="none" stroke="#3F7A3A" stroke-width="3" stroke-linecap="round" marker-end="url(#ag)" opacity=".85"/>`;
  const po=d=>`<path d="${d}" fill="none" stroke="#D9731F" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#ao)"/>`;
- o+=pg(`M${X(1.2)} ${Y(-.8)} L${X(1.2)} ${Y(1.3)}`)+pg(`M${X(6.9)} ${Y(-.8)} L${X(6.9)} ${Y(1.3)}`);
- o+=pg(`M${X(1.0)} ${Y(7.8)} L${X(1.0)} ${Y(6.4)}`)+pg(`M${X(7.1)} ${Y(7.8)} L${X(7.1)} ${Y(6.4)}`);
- o+=pg(`M${X(1.2)} ${Y(1.6)} L${X(1.2)} ${Y(3.6)} L${X(1.95)} ${Y(4.3)}`);
- o+=po(`M${X(1.5)} ${Y(3.3)} L${X(2.3)} ${Y(2.85)} L${X(5.8)} ${Y(2.85)} L${X(6.25)} ${Y(3.8)}`)+po(`M${X(6.6)} ${Y(3.6)} L${X(6.6)} ${Y(-.6)}`);
- o+=t(X(1.25),Y(5.3),'① 계산 줄 (1.8m)','text-anchor="middle" font-size="12" font-weight="700" fill="#3F7A3A" transform="rotate(-90 '+X(1.25)+' '+Y(5.3)+')"');
- o+=t(X(6.85),Y(5.3),'② 포장 받기 → 나감','text-anchor="middle" font-size="12" font-weight="700" fill="#D9731F" transform="rotate(-90 '+X(6.85)+' '+Y(5.3)+')"');
- o+=t(X(4.05),Y(1.1),'마켓 (손님이 직접 담기)','text-anchor="middle" font-size="13" font-weight="700" fill="#3F7A3A"');
+ o+=pg(`M${X(.9)} ${Y(-.8)} L${X(.9)} ${Y(1.2)}`)+pg(`M${X(7.2)} ${Y(-.8)} L${X(7.2)} ${Y(1.2)}`);
+ o+=pg(`M${X(1.2)} ${Y(7.8)} L${X(1.2)} ${Y(6.3)}`)+pg(`M${X(6.9)} ${Y(7.8)} L${X(6.9)} ${Y(6.3)}`);
+ o+=pg(`M${X(4.05)} ${Y(.8)} L${X(4.05)} ${Y(2.3)} L${X(3.2)} ${Y(3.2)}`);
+ o+=po(`M${X(2.3)} ${Y(3.0)} L${X(2.05)} ${Y(3.6)} L${X(2.05)} ${Y(4.4)}`)+po(`M${X(5.8)} ${Y(3.0)} L${X(6.05)} ${Y(3.6)} L${X(6.05)} ${Y(4.4)}`);
+ o+=po(`M${X(1.55)} ${Y(4.6)} L${X(1.55)} ${Y(-.6)}`)+po(`M${X(6.55)} ${Y(4.6)} L${X(6.55)} ${Y(-.6)}`);
+ o+=t(X(3.2),Y(2.75),'① 계산','text-anchor="middle" font-size="12" font-weight="700" fill="#3F7A3A"');
+ o+=t(X(4.95),Y(2.75),'② 직원이 포장','text-anchor="middle" font-size="12" font-weight="700" fill="#D9731F"');
+ o+=t(X(1.2),Y(5.3),'③ 픽업 → 나감','text-anchor="middle" font-size="12" font-weight="700" fill="#D9731F" transform="rotate(-90 '+X(1.2)+' '+Y(5.3)+')"');
+ o+=t(X(6.9),Y(5.3),'③ 픽업 → 나감','text-anchor="middle" font-size="12" font-weight="700" fill="#D9731F" transform="rotate(-90 '+X(6.9)+' '+Y(5.3)+')"');
+ // 직원 나가는 구멍
+ o+=`<path d="M${X(ISLAND.x0)-2} ${Y(IN.y1-EXIT)} L${X(ISLAND.x0)-2} ${Y(IN.y1)}" stroke="#C9452F" stroke-width="4" stroke-dasharray="4 3"/>`+t(X(ISLAND.x0)-6,Y(IN.y1-EXIT/2)+4,'직원 출입','text-anchor="end" font-size="11" font-weight="700" fill="#C9452F"');
+ o+=t(X(5.6),Y(1.1),'마켓 (손님이 직접 담기)','text-anchor="middle" font-size="13" font-weight="700" fill="#3F7A3A"');
  const cam=(cx,cy,tx,ty)=>`<circle cx="${X(cx)}" cy="${Y(cy)}" r="13" fill="#C9452F"/>`+t(X(cx),Y(cy)+5,'📷','text-anchor="middle" font-size="13"')+
   `<path d="M${X(cx)} ${Y(cy)} L${X(tx)} ${Y(ty)}" stroke="#C9452F" stroke-width="2.5" stroke-dasharray="3 4" marker-end="url(#ac)"/>`;
  o+=cam(4.05,-1.5,4.05,-.15)+t(X(4.05)+20,Y(-1.5)+5,'입체 로고 포토','font-size="12" font-weight="700" fill="#C9452F"');
@@ -238,38 +244,45 @@ function figure(x,y,z,s,col,p){const m=std({color:col,roughness:.45});const g=ne
  const k=new THREE.Mesh(new THREE.SphereGeometry(.03,12,8),std({color:'#E8913A',roughness:.5}));k.scale.set(.8,.4,1);k.position.set(0,.195,.07);g.add(k);
  [-.022,.022].forEach(dx=>{const e=new THREE.Mesh(new THREE.SphereGeometry(.007,8,6),std({color:'#26211C'}));e.position.set(dx,.215,.065);g.add(e)});
  g.traverse(o=>{if(o.isMesh)o.castShadow=true});return g}
+const WR=std({color:'#F7F7F5',roughness:.3});
+// 흰 철제 렉 (아농 팝업 렉): 기둥 + 선반(앞 턱). riser = 위 선반 쪽('+x','-x','+z','-z', 3D 좌표 기준), 높이 +0.42, 깊이 0.22
+function wrack(it,levels,g,riser){const x0=PX(it.x0),x1=PX(it.x1),z0=PZ(it.y1),z1=PZ(it.y0),w=x1-x0,d=z1-z0,cx=(x0+x1)/2,cz=(z0+z1)/2,top=levels[levels.length-1];
+ const lx=w>=d,L=lx?w:d,n=Math.max(1,Math.round(L/1.2));
+ for(let i=0;i<=n;i++){const t=-L/2+i*L/n;[-1,1].forEach(s=>{const px=lx?cx+t:cx+s*(w/2-.015),pz=lx?cz+s*(d/2-.015):cz+t;box(.03,top,.03,WR,px,top/2,pz,g)})}
+ levels.forEach(z=>{box(w,.022,d,WR,cx,z-.011,cz,g);[-1,1].forEach(s=>lx?box(w,.035,.012,WR,cx,z-.017,cz+s*(d/2-.006),g):box(.012,.035,d,WR,cx+s*(w/2-.006),z-.017,cz,g))});
+ if(!riser)return null;const rd=.22,rh=top+.42;
+ if(riser==='+x'||riser==='-x'){const sx=riser==='+x'?1:-1,rx=cx+sx*(w/2-rd/2);box(rd,.022,d,WR,rx,rh-.011,cz,g);for(let i=0;i<=n;i++)box(.03,rh-top,.03,WR,rx+sx*(rd/2-.015),top+(rh-top)/2,cz-L/2+i*L/n,g);return {y:rh,x0:rx-rd/2,x1:rx+rd/2,z0,z1}}
+ const sz=riser==='+z'?1:-1,rz=cz+sz*(d/2-rd/2);box(w,.022,rd,WR,cx,rh-.011,rz,g);for(let i=0;i<=n;i++)box(.03,rh-top,.03,WR,cx-L/2+i*L/n,top+(rh-top)/2,rz+sz*(rd/2-.015),g);return {y:rh,x0,x1,z0:rz-rd/2,z1:rz+rd/2}}
+function fillPots(pots,x0,x1,z0,z1,y,step,fl,skip){let k=0;for(let x=x0+step/2;x<x1-.04;x+=step)for(let z=z0+step/2;z<z1-.04;z+=step){k++;if(skip&&skip(x,z))continue;pots.push({x,z,y,r:.05,h:.08,col:POTS[(((k*7+Math.floor(x*13))%POTS.length)+POTS.length)%POTS.length],flower:(k%10)/10<fl?2:0})}}
 function buildBooth(v){
  const g=new THREE.Group(),pots=[];
- const oak=std({map:tex(woodTex('#C89F72'),2,1)}),white=std({color:'#FFFDF8',roughness:.6}),rackW=std({color:'#FAFAF8',roughness:.35}),kraft=std({color:'#C8A57A'}),ink=std({color:'#3A2A1E',roughness:.6}),green=std({color:'#4B7843',roughness:.5});
+ const kraft=std({color:'#C8A57A'}),ink=std({color:'#3A2A1E',roughness:.6}),green=std({color:'#4B7843',roughness:.5}),white=std({color:'#FFFDF8',roughness:.6});
  const mk=(t,s,bg,fg)=>std({map:tex(signTex(t,s,bg,fg)),roughness:.7});
  const fl=box(W,.012,D,std({map:tex(weaveTex('#4E6B47'),8,7),roughness:1}),0,.006,0,g);fl.castShadow=false;
  const zf=new THREE.Mesh(new THREE.PlaneGeometry(IN.x1-IN.x0,IN.y1-IN.y0),std({color:'#3F5A3A',roughness:1}));zf.rotation.x=-Math.PI/2;zf.position.set(PX((IN.x0+IN.x1)/2),.014,PZ((IN.y0+IN.y1)/2));zf.receiveShadow=true;g.add(zf);
- COMMON.forEach(it=>{const w=it.x1-it.x0,d=it.y1-it.y0,cx=PX((it.x0+it.x1)/2),cz=PZ((it.y0+it.y1)/2);
-  if(it.k==='counter'||it.k==='pack'){const left=it.face==='L',fx=left?PX(it.x0)-.012:PX(it.x1)+.012,ry=left?-Math.PI/2:Math.PI/2;
-   boxP(it,left?oak:white,g);box(w+.04,.03,d+.04,white,cx,it.h+.015,cz,g);
-   logo3D('line',.13,.02,ink,g,fx,.5,cz-.2,ry);plane(1.2,.12,mk(left?'계산':'포장 · 받는 곳','',left?'#C89F72':'#FFFDF8','#3A2A1E'),left?PX(it.x0)-.003:PX(it.x1)+.003,.3,cz-.2,ry,g);
-   if(left){[-.5,.6].forEach(dz=>box(.04,.2,.3,std({color:'#222'}),cx,it.h+.13,cz+dz,g))}
-   else{for(let i=0;i<4;i++)box(.24,.16,.24,kraft,cx,it.h+.11,cz+.9-i*.55,g);cyl(.07,.07,.3,std({color:'#E9E4DA'}),cx,it.h+.1,cz-1.2,g,16)}}
-  else if(it.k==='shelf'){boxP(it,white,g);for(let x=it.x0+.1;x<it.x1-.05;x+=.15)[it.y0+.1,it.y0+.28].forEach(y=>pots.push({x:PX(x),z:PZ(y),y:it.h,r:.05,h:.08,col:POTS[Math.floor(x*7)%POTS.length],flower:2}))}
-  else if(it.k==='hero'){// 지하철 쪽(-Z)을 향한 3단: 가장자리가 가장 낮음
-   [[.35,D-.31,D],[.75,D-.62,D-.31],[1.1,it.y0,D-.62]].forEach(([h,a,b])=>{box(w,h,b-a,oak,cx,h/2,PZ((a+b)/2),g);box(w+.02,.02,b-a+.02,white,cx,h+.01,PZ((a+b)/2),g)});
-   othonna(cx-1.2,.37,PZ(D-.16),.8,g,POTS[1]);kikko(cx-.2,.37,PZ(D-.16),.75,g,POTS[0]);othonna(cx+1.1,.37,PZ(D-.16),.75,g,POTS[3]);
-   kikko(cx-.8,.77,PZ(D-.47),.85,g,POTS[2]);othonna(cx+.4,.77,PZ(D-.47),.85,g,POTS[0]);tree(cx+1.3,.77,PZ(D-.47),.6,g,POTS[1])}
-  else if(it.k==='table'){box(w,.04,d,white,cx,it.h-.02,cz,g);[[-1,-1],[-1,1],[1,-1],[1,1]].forEach(([a,b])=>box(.05,it.h-.04,.05,oak,cx+a*(w/2-.05),(it.h-.04)/2,cz+b*(d/2-.05),g));
-   box(w-.04,.2,d-.04,oak,cx,.13,cz,g);box(w-.3,.16,.18,white,cx,it.h+.08,cz-.08,g);
-   ['#F4F1EA','#F2C230','#E8913A','#9FB39A'].forEach((c,i)=>figure(cx-.42+i*.28,it.h+.16,cz-.08,1+(i%2)*.3,c,g));
-   for(let x=-w/2+.08;x<w/2-.05;x+=.14)pots.push({x:cx+x,z:cz+.15,y:it.h,r:.05,h:.08,col:POTS[Math.floor((x+5)*9)%POTS.length],flower:2});
-   plane(1.0,.14,mk('피규어 + 화분','','#2A211B','#F4EEE6'),cx,it.h-.12,cz+d/2+.003,0,g)}
-  else if(it.k==='rack'){// 흰 3단 렉 (아농 팝업 렉 느낌, 치수 가정), 마켓 쪽을 향함
-   const sd=it.x0<1?1:-1;[.05,.45,.85].forEach(z=>box(w,.025,d,rackW,cx,z,cz,g));box(w,.025,d,rackW,cx,it.h-.0125,cz,g);
-   const n=Math.round(d/1.0);for(let i=0;i<=n;i++){const z=PZ(it.y0)-i*d/n;[PX(it.x0)+.02,PX(it.x1)-.02].forEach(x=>box(.03,it.h,.03,rackW,x,it.h/2,z,g))}
-   for(let y=it.y0+.1;y<it.y1-.05;y+=.16)[.075,.475,.875].forEach((z,j)=>{pots.push({x:cx-sd*.07,z:PZ(y),y:z,r:.05,h:.08,col:POTS[Math.floor(y*11+j)%POTS.length],flower:j===1?2:(Math.floor(y*7)%3===0?1:0)});pots.push({x:cx+sd*.1,z:PZ(y+.07),y:z,r:.045,h:.07,col:POTS[Math.floor(y*13+j+2)%POTS.length],flower:0})});
-   plane(1.6,.16,mk(it.label.split('·')[1].trim(),'','#FFFDF8','#2A211B'),sd>0?PX(it.x1)+.003:PX(it.x0)-.003,1.08,PZ(3.55),sd>0?Math.PI/2:-Math.PI/2,g)}
-  else if(it.k==='letters'){// 오크 받침 + 초록 바오밥 + 크림 한 줄 로고, 글자 위 꽃
-   const bh=.25;box(w,bh,d,oak,cx,bh/2,cz,g);const th=.85,tw=LOGO.tree.w*th,lh=(w-tw-.2)/LOGO.line.w,lw=LOGO.line.w*lh,x0=cx-(tw+.1+lw)/2;
-   logo3D('tree',th,.2,green,g,x0+tw/2,bh,cz,0);logo3D('line',lh,.2,std({color:'#FBF7EE',roughness:.4}),g,x0+tw+.1+lw/2,bh,cz,0);
-   for(let x=-lw/2+.05;x<lw/2-.03;x+=.13){const t=logoTop('line',x/lh)*lh;if(t>.15)pots.push({x:x0+tw+.1+lw/2+x,z:cz,y:bh+t,r:.045,h:.07,col:POTS[Math.floor((x+5)*10)%POTS.length],flower:3})}
-   for(let x=-tw/2+.05;x<tw/2-.03;x+=.13){const t=logoTop('tree',x/th)*th;if(t>.4)pots.push({x:x0+tw/2+x,z:cz,y:bh+t,r:.045,h:.07,col:POTS[1],flower:3})}}});
+ COMMON.forEach(it=>{const x0=PX(it.x0),x1=PX(it.x1),z0=PZ(it.y1),z1=PZ(it.y0),cx=(x0+x1)/2,cz=(z0+z1)/2;
+  if(it.k==='counter'||it.k==='pack'){wrack(it,[.08,.45,.9],g);// 메인 통로(+Z)를 향함
+   box(x1-x0-.3,.2,.01,white,cx,.72,z1+.012,g);logo3D('line',.1,.012,ink,g,cx-.25,.66,z1+.02,0);plane(.3,.12,mk(it.label,'','#FFFDF8','#2A211B'),cx+.52,.72,z1+.019,0,g);
+   fillPots(pots,x0,x1,z0,z1,.45,.17,.5);fillPots(pots,x0,x1,z0,z1,.08,.17,.2);
+   if(it.k==='counter')[-.35,.35].forEach(dx=>{box(.3,.04,.22,std({color:'#222'}),cx+dx,.92,cz,g);box(.28,.2,.02,std({color:'#222'}),cx+dx,1.02,cz-.08,g)});
+   else{for(let i=0;i<3;i++)box(.24,.16,.24,kraft,x0+.3+i*.5,.98,cz,g);cyl(.07,.07,.3,std({color:'#E9E4DA'}),x1-.25,.97,cz,g,16)}}
+  else if(it.k==='pick'){wrack(it,[.08,.45,.9],g);const left=it.x0<4,fx=left?x0-.012:x1+.012;
+   for(let i=0;i<3;i++)box(.26,.2,.26,kraft,cx,1.0,z1-.35-i*.55,g);
+   plane(.9,.22,mk('픽업 PICK-UP','','#FFFDF8','#2A211B'),fx,.73,cz,left?-Math.PI/2:Math.PI/2,g);fillPots(pots,x0,x1,z0,z1,.45,.17,.3)}
+  else if(it.k==='hero'){const r=wrack(it,[.08,.45,.9],g,'+z');// 지하철 쪽(-Z)을 향함, 위 선반은 섬 쪽(+Z)
+   othonna(cx-1.2,.9,z0+.3,.75,g,POTS[1]);kikko(cx-.3,.9,z0+.3,.7,g,POTS[0]);othonna(cx+.7,.9,z0+.3,.7,g,POTS[3]);kikko(cx+1.45,.9,z0+.3,.6,g,POTS[2]);
+   [-1.4,-.6,.2,1.0].forEach(dx=>pots.push({x:cx+dx,z:(r.z0+r.z1)/2,y:r.y,r:.05,h:.08,col:POTS[1],flower:2}));tree(cx+.6,r.y,(r.z0+r.z1)/2,.45,g,POTS[0]);
+   fillPots(pots,x0,x1,z0,z1-.25,.45,.2,.4);fillPots(pots,x0,x1,z0,z1-.25,.08,.2,.2)}
+  else if(it.k==='rack'){const sd=it.x0<1?-1:1,r=wrack(it,[.08,.45,.9],g,sd<0?'-x':'+x');
+   fillPots(pots,x0,x1,z0,z1,.9,.15,.6,(x,z)=>sd<0?x<r.x1+.03:x>r.x0-.03);fillPots(pots,x0,x1,z0,z1,.45,.15,.45);fillPots(pots,x0,x1,z0,z1,.08,.14,.15);
+   fillPots(pots,r.x0,r.x1,z0,z1,r.y,.2,.7);
+   plane(1.6,.16,mk(it.label.split('·')[1].trim(),'','#FFFDF8','#2A211B'),sd<0?x1+.004:x0-.004,.72,PZ(3.55),sd<0?Math.PI/2:-Math.PI/2,g)}
+  else if(it.k==='fig'){wrack(it,[.08,.4,.75],g);['#F4F1EA','#F2C230','#E8913A','#9FB39A'].forEach((c,i)=>figure(cx-.45+i*.3,.75,cz-.1,1+(i%2)*.3,c,g));
+   for(let x=x0+.08;x<x1-.05;x+=.14)pots.push({x,z:cz+.13,y:.75,r:.05,h:.08,col:POTS[Math.floor((x+5)*9)%POTS.length],flower:2});
+   fillPots(pots,x0,x1,z0,z1,.4,.16,.5);fillPots(pots,x0,x1,z0,z1,.08,.16,.2)}
+  else if(it.k==='letters'){wrack(it,[.25],g);// 낮은 흰 렉 받침 + 초록 바오밥 + 크림 한 줄 로고 (화분 없음)
+   const th=.85,tw=LOGO.tree.w*th,lh=(x1-x0-tw-.2)/LOGO.line.w,lw=LOGO.line.w*lh,lx=cx-(tw+.1+lw)/2;
+   logo3D('tree',th,.2,green,g,lx+tw/2,.25,cz,0);logo3D('line',lh,.2,std({color:'#FBF7EE',roughness:.4}),g,lx+tw+.1+lw/2,.25,cz,0)}});
  potField(pots,g);
  box(COL.x1-COL.x0,4.2,COL.y1-COL.y0,std({color:'#DCE3E8',metalness:.6,roughness:.08}),PX(4.05),2.1,PZ((COL.y0+COL.y1)/2),g);
  const lab=(t,x,z,rz)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(4,.5),std({map:tex(signTex(t,'','#D9D5CE','#76675B',1024,128))}));m.rotation.x=-Math.PI/2;m.rotation.z=rz;m.position.set(x,.003,z);g.add(m)};
@@ -279,10 +292,10 @@ function buildPeople(v,weekend){const g=new THREE.Group();const skin=std({color:
  const cloth=['#7C8A9A','#B8643C','#4A4A4A','#C9B79A','#8FA48A','#5B6E86'].map(c=>std({color:c}));
  const person=(x,y,mat,h=1.66)=>{const p=new THREE.Group();p.position.set(PX(x),0,PZ(y));const b=new THREE.Mesh(new THREE.CylinderGeometry(.17,.15,h*.52,12),mat);b.position.y=h*.62;b.castShadow=true;p.add(b);
   const l=new THREE.Mesh(new THREE.CylinderGeometry(.13,.1,h*.4,10),std({color:'#2E2E2E'}));l.position.y=h*.2;p.add(l);const hd=new THREE.Mesh(new THREE.SphereGeometry(.11,14,10),skin);hd.position.y=h*.93;hd.castShadow=true;p.add(hd);g.add(p)};
- // 직원: 계산 2 · 포장 2 · 대품 1 · 마켓 1 (주말 + 포장 · 마켓 · 웨이팅)
- const st=[[3.1,4.2],[3.1,5.3],[5.0,4.2],[5.0,5.3],[4.05,5.95],[6.0,1.3]],stW=[[4.05,3.95],[1.9,1.3],[.9,7.6]];
+ // 직원: 계산 2 · 포장 2 · 대품/픽업 1 · 마켓 1 (주말 + 픽업 2 · 웨이팅 1)
+ const st=[[3.0,4.15],[3.6,4.15],[4.6,4.15],[5.0,5.1],[4.05,5.95],[6.6,1.1]],stW=[[3.1,5.1],[5.5,4.15],[.9,7.6]];
  (weekend?st.concat(stW):st).forEach(([x,y])=>person(x,y,apron));
- [[1.4,4.4],[1.4,3.7],[1.4,3.0],[6.8,4.6],[1.9,1.2],[5.3,1.45],[7.25,3.2],[2.6,7.7]].forEach(([x,y],i)=>person(x,y,cloth[i%6],1.58+(i%3)*.08));
+ [[2.75,3.05],[6.2,4.6],[1.9,4.4],[1.3,1.35],[6.9,3.2],[2.6,7.7]].forEach(([x,y],i)=>person(x,y,cloth[i%6],1.58+(i%3)*.08));
  person(4.05,-2.0,cloth[2],1.62);return g}
 
 
@@ -296,7 +309,7 @@ let booth=null,people=null;
 function dispose(o){o.traverse(m=>{if(m.geometry)m.geometry.dispose();if(m.material){(Array.isArray(m.material)?m.material:[m.material]).forEach(x=>{if(x.map)x.map.dispose();x.dispose()})}})}
 function rebuild(){if(booth){scene.remove(booth);dispose(booth)}booth=buildBooth(VAR);scene.add(booth);setPeople()}
 function setPeople(){if(people){scene.remove(people);dispose(people)}people=buildPeople(VAR,document.getElementById('wk').checked);people.visible=document.getElementById('ppl').checked;scene.add(people)}
-const VIEWS={'메인 통로에서':[[0,1.6,9.2],[0,.8,0]],'조감':[[7.6,6.4,8.4],[0,.3,0]],'왼쪽 통로 · 계산':[[-3.15,1.55,2.95],[-2.05,.9,-1.05]],'오른쪽 통로 · 포장':[[3.25,1.55,2.55],[1.95,.9,-1.05]],'피규어 테이블':[[-.45,1.35,2.8],[-1.2,.85,1.5]],'지하철 쪽에서':[[-2,2.2,-7.85],[0,.7,-3.05]],'평면':[[0,15,.01],[0,0,0]]};
+const VIEWS={'메인 통로에서':[[0,1.6,9.2],[0,.8,0]],'조감':[[7.6,6.4,8.4],[0,.3,0]],'계산·포장 정면':[[0,1.5,2.45],[0,.8,-.15]],'오른쪽 통로 · 픽업':[[3.15,1.55,2.25],[1.75,.85,-1.45]],'피규어 렉':[[-.5,1.35,2.6],[-1.2,.7,1.6]],'흰 렉 (왼쪽)':[[-2.05,1.5,2.35],[-3.85,.7,-.05]],'지하철 쪽에서':[[-2,2.2,-7.85],[0,.7,-3.05]],'평면':[[0,15,.01],[0,0,0]]};
 Object.keys(VIEWS).forEach((k,i)=>{const b=document.createElement('button');b.textContent=k;if(!i)b.className='on';b.onclick=()=>{setView(k);document.querySelectorAll('#views button').forEach(x=>x.classList.toggle('on',x===b))};document.getElementById('views').appendChild(b)});
 function setView(k){const [p,t]=VIEWS[k];camera.position.set(...p);controls.target.set(...t);controls.update()}
 
