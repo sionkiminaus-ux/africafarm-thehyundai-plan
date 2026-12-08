@@ -290,7 +290,7 @@ function buildBooth(v){
    fillPots(pots,x0,x1,z0,z1,.4,.16,.5);fillPots(pots,x0,x1,z0,z1,.08,.16,.2)}
   else if(it.k==='letters'){wrack(it,[.25],g);// 낮은 흰 렉 받침 + 초록 바오밥 + 크림 한 줄 로고 (화분 없음)
    const H=(x1-x0-.1)/(LOGO.tree.w+LOGO.stack.w),tw=LOGO.tree.w*H,sw=LOGO.stack.w*H,lx=cx-(tw+.1+sw)/2;// 2m: 바오밥 + AFRICA/FARM 두 줄
-   logo3D('tree',H,.2,green,g,lx+tw/2,.25,cz,0);logo3D('stack',H,.2,std({color:'#FBF7EE',roughness:.4}),g,lx+tw+.1+sw/2,.25,cz,0)}});
+   logo3D('tree',H,.2,green,g,lx+tw/2,.25,cz,0);logo3D('stack',H,.2,std({color:'#FFFFFF',roughness:.35}),g,lx+tw+.1+sw/2,.25,cz,0)}});
  potField(pots,g);
  box(COL.x1-COL.x0,4.2,COL.y1-COL.y0,std({color:'#DCE3E8',metalness:.6,roughness:.08}),PX(4.05),2.1,PZ((COL.y0+COL.y1)/2),g);
  const lab=(t,x,z,rz)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(4,.5),std({map:tex(signTex(t,'','#D9D5CE','#76675B',1024,128))}));m.rotation.x=-Math.PI/2;m.rotation.z=rz;m.position.set(x,.003,z);g.add(m)};
