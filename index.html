@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>센트럴 평면·3D v16</title>
+<title>센트럴 평면·3D v17</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@900&display=swap">
 <style>
 :root{--bg:#F5F0E8;--card:#FFFDF8;--ink:#2A211B;--sub:#76675B;--line:#E2D7C7;--accent:#B8643C}
@@ -47,8 +47,8 @@ td:last-child{text-align:right;color:var(--ink);font-weight:700}
 <main>
 <header>
 <small>AFRICA FARM · 더현대 서울 B2 CENTRAL · 12.31(목) – 1.6(수)</small>
-<h1>흰 렉 · 입체 로고 2m · v16</h1>
-<p class="lead">v15에서 입체 로고를 2m(바오밥 + AFRICA/FARM 두 줄)로 바꾸고, 평면도에 통로 폭(파란 숫자, mm)을 적었어요. 집기는 전부 아농 팝업 흰 철제 렉. <a href="renders.html">Blender 렌더 →</a> · 이전 판: <a href="v15.html">v15(로고 4m)</a> · <a href="v13.html">v13</a></p>
+<h1>흰 렉 · 입체 로고 2m · 고양이 피규어 · v17</h1>
+<p class="lead">v16에서 계산·포장·픽업대 앞 안내판을 빼고, 피규어를 아프리카농장 스토어의 눈 큰 고양이 피규어(화분 흙 위에 앉은 모습, 작게)로 바꿨어요. 집기는 전부 아농 팝업 흰 철제 렉. <a href="renders.html">Blender 렌더 →</a> · 이전 판: <a href="v16.html">v16</a> · <a href="v15.html">v15(로고 4m)</a></p>
 </header>
 <div class="tabs" id="tabs"></div>
 
@@ -109,7 +109,7 @@ const COMMON=[
  {k:'fig',x0:4.65,x1:5.9,y0:1.7,y1:2.15,h:.75,label:'피규어 + 화분'},
  {k:'letters',x0:3.05,x1:5.05,y0:.1,y1:.5,h:.9,label:'🌳 AFRICA/FARM 2m'},
 ];
-const VARIANTS={n:{tab:'v16 로고 2m',title:'v16 · 흰 렉 · 입체 로고 2m · 통로 폭 (파란 숫자, mm)',items:[],
+const VARIANTS={n:{tab:'v17 고양이 피규어',title:'v17 · 흰 렉 · 입체 로고 2m · 고양이 피규어 · 통로 폭 (파란 숫자, mm)',items:[],
   idea:'집기는 전부 아농 팝업 때 쓴 흰 철제 렉(3단 + 위 선반). 기둥을 감싼 섬: 앞 가로 열 = 계산(왼쪽 반) + 포장(오른쪽 반), 양옆 = 픽업대, 뒤 = 대품 렉(지하철 쪽), 기둥 둘레 = 직원 통로, 왼쪽 뒤 = 직원 출입구. 섬 앞 피규어 + 화분 렉 2열, 메인 통로 쪽 입체 로고 2m(바오밥 + AFRICA/FARM 두 줄, 화분 없음), 양옆 흰 렉 5.1m.',
   pro:['집기가 한 종류(흰 렉)라 통일감 + 기존 자산 재사용','계산 → 포장 → 양옆 픽업으로 흐름이 한 방향','메인 통로 정면 = 입체 로고 + 피규어 렉'],
   con:['계산·포장 앞 ↔ 피규어 렉 1.27m (가이드 1.8m, MD 확인)','렉 깊이 0.45m 가정 (실측 필요)','기둥 둘레 직원 통로 0.6m'],
@@ -244,12 +244,15 @@ function logoTop(key,u){let top=-1;LOGO[key].polys.forEach(p=>{for(let i=0;i<p.l
   if((a-u)*(b-u)<=0&&a!==b){const y=y1+(y2-y1)*(u-a)/(b-a);if(y>top)top=y}}});return top}
 
 let VAR='n';
-function figure(x,y,z,s,col,p){const m=std({color:col,roughness:.45});const g=new THREE.Group();g.position.set(x,y,z);g.scale.setScalar(s);p.add(g);
- const b=new THREE.Mesh(new THREE.SphereGeometry(.08,20,14),m);b.scale.set(1,1.15,.9);b.position.y=.09;g.add(b);
- const h=new THREE.Mesh(new THREE.SphereGeometry(.055,20,14),m);h.position.set(0,.2,.02);g.add(h);
- const k=new THREE.Mesh(new THREE.SphereGeometry(.03,12,8),std({color:'#E8913A',roughness:.5}));k.scale.set(.8,.4,1);k.position.set(0,.195,.07);g.add(k);
- [-.022,.022].forEach(dx=>{const e=new THREE.Mesh(new THREE.SphereGeometry(.007,8,6),std({color:'#26211C'}));e.position.set(dx,.215,.065);g.add(e)});
+// 아프리카농장 스토어 고양이 피규어(눈 큰 고양이, 실제 약 2~3cm)를 보이게 약 5cm로
+function cat(x,y,z,col,p){const m=std({color:col,roughness:.55}),g=new THREE.Group();g.position.set(x,y,z);p.add(g);
+ const b=new THREE.Mesh(new THREE.BoxGeometry(.05,.044,.04),m);b.position.y=.022;g.add(b);
+ [-.016,.016].forEach(dx=>{const e=new THREE.Mesh(new THREE.ConeGeometry(.011,.018,10),m);e.position.set(dx,.053,0);e.rotation.z=-dx*8;g.add(e)});
+ [-.012,.012].forEach(dx=>{const w=new THREE.Mesh(new THREE.SphereGeometry(.0085,12,8),std({color:'#FFFFFF',roughness:.3}));w.scale.z=.45;w.position.set(dx,.026,.0205);g.add(w);
+  const pu=new THREE.Mesh(new THREE.SphereGeometry(.0045,10,6),std({color:'#26211C'}));pu.scale.z=.45;pu.position.set(dx,.026,.0235);g.add(pu)});
  g.traverse(o=>{if(o.isMesh)o.castShadow=true});return g}
+function catPot(x,y,z,cols,potCol,p){cyl(.075,.075,.08,std({color:potCol,roughness:.55}),x,y+.04,z,p,28);cyl(.07,.07,.004,std({color:'#25221F',roughness:.95}),x,y+.079,z,p,24);
+ cols.forEach((c,i)=>cat(x-.03*(cols.length-1)+i*.06,y+.081,z,c,p))}
 const WR=std({color:'#F7F7F5',roughness:.3});
 // 흰 철제 렉 (아농 팝업 렉): 기둥 + 선반(앞 턱). riser = 위 선반 쪽('+x','-x','+z','-z', 3D 좌표 기준), 높이 +0.42, 깊이 0.22
 function wrack(it,levels,g,riser){const x0=PX(it.x0),x1=PX(it.x1),z0=PZ(it.y1),z1=PZ(it.y0),w=x1-x0,d=z1-z0,cx=(x0+x1)/2,cz=(z0+z1)/2,top=levels[levels.length-1];
@@ -268,13 +271,12 @@ function buildBooth(v){
  const zf=new THREE.Mesh(new THREE.PlaneGeometry(IN.x1-IN.x0,IN.y1-IN.y0),std({color:'#3F5A3A',roughness:1}));zf.rotation.x=-Math.PI/2;zf.position.set(PX((IN.x0+IN.x1)/2),.014,PZ((IN.y0+IN.y1)/2));zf.receiveShadow=true;g.add(zf);
  COMMON.forEach(it=>{const x0=PX(it.x0),x1=PX(it.x1),z0=PZ(it.y1),z1=PZ(it.y0),cx=(x0+x1)/2,cz=(z0+z1)/2;
   if(it.k==='counter'||it.k==='pack'){wrack(it,[.08,.45,.9],g);// 메인 통로(+Z)를 향함
-   box(x1-x0-.3,.2,.01,white,cx,.72,z1+.012,g);logo3D('line',.1,.012,ink,g,cx-.25,.66,z1+.02,0);plane(.3,.12,mk(it.label,'','#FFFDF8','#2A211B'),cx+.52,.72,z1+.019,0,g);
    fillPots(pots,x0,x1,z0,z1,.45,.17,.5);fillPots(pots,x0,x1,z0,z1,.08,.17,.2);
    if(it.k==='counter')[-.35,.35].forEach(dx=>{box(.3,.04,.22,std({color:'#222'}),cx+dx,.92,cz,g);box(.28,.2,.02,std({color:'#222'}),cx+dx,1.02,cz-.08,g)});
    else{for(let i=0;i<3;i++)box(.24,.16,.24,kraft,x0+.3+i*.5,.98,cz,g);cyl(.07,.07,.3,std({color:'#E9E4DA'}),x1-.25,.97,cz,g,16)}}
-  else if(it.k==='pick'){wrack(it,[.08,.45,.9],g);const left=it.x0<4,fx=left?x0-.012:x1+.012;
+  else if(it.k==='pick'){wrack(it,[.08,.45,.9],g);
    for(let i=0;i<3;i++)box(.26,.2,.26,kraft,cx,1.0,z1-.35-i*.55,g);
-   plane(.9,.22,mk('픽업 PICK-UP','','#FFFDF8','#2A211B'),fx,.73,cz,left?-Math.PI/2:Math.PI/2,g);fillPots(pots,x0,x1,z0,z1,.45,.17,.3)}
+   fillPots(pots,x0,x1,z0,z1,.45,.17,.3)}
   else if(it.k==='hero'){const r=wrack(it,[.08,.45,.9],g,'+z');// 지하철 쪽(-Z)을 향함, 위 선반은 섬 쪽(+Z)
    othonna(cx-1.2,.9,z0+.3,.75,g,POTS[1]);kikko(cx-.3,.9,z0+.3,.7,g,POTS[0]);othonna(cx+.7,.9,z0+.3,.7,g,POTS[3]);kikko(cx+1.45,.9,z0+.3,.6,g,POTS[2]);
    [-1.4,-.6,.2,1.0].forEach(dx=>pots.push({x:cx+dx,z:(r.z0+r.z1)/2,y:r.y,r:.05,h:.08,col:POTS[1],flower:2}));tree(cx+.6,r.y,(r.z0+r.z1)/2,.45,g,POTS[0]);
@@ -283,8 +285,8 @@ function buildBooth(v){
    fillPots(pots,x0,x1,z0,z1,.9,.15,.6,(x,z)=>sd<0?x<r.x1+.03:x>r.x0-.03);fillPots(pots,x0,x1,z0,z1,.45,.15,.45);fillPots(pots,x0,x1,z0,z1,.08,.14,.15);
    fillPots(pots,r.x0,r.x1,z0,z1,r.y,.2,.7);
    plane(1.6,.16,mk(it.label.split('·')[1].trim(),'','#FFFDF8','#2A211B'),sd<0?x1+.004:x0-.004,.72,PZ(3.55),sd<0?Math.PI/2:-Math.PI/2,g)}
-  else if(it.k==='fig'){wrack(it,[.08,.4,.75],g);['#F4F1EA','#F2C230','#E8913A','#9FB39A'].forEach((c,i)=>figure(cx-.45+i*.3,.75,cz-.1,1+(i%2)*.3,c,g));
-   for(let x=x0+.08;x<x1-.05;x+=.14)pots.push({x,z:cz+.13,y:.75,r:.05,h:.08,col:POTS[Math.floor((x+5)*9)%POTS.length],flower:2});
+  else if(it.k==='fig'){wrack(it,[.08,.4,.75],g);[['#B9B6B0','#E9E1D2','#4A4744'],['#E9E1D2','#2B2927'],['#4A4744'],['#B9B6B0','#E9E1D2'],['#E9E1D2','#4A4744','#B9B6B0']].forEach((cs,i)=>catPot(cx-.48+i*.24,.75,cz+.09,cs,POTS[i%4],g));
+   for(let x=x0+.08;x<x1-.05;x+=.14)pots.push({x,z:cz-.13,y:.75,r:.05,h:.08,col:POTS[Math.floor((x+5)*9)%POTS.length],flower:2});
    fillPots(pots,x0,x1,z0,z1,.4,.16,.5);fillPots(pots,x0,x1,z0,z1,.08,.16,.2)}
   else if(it.k==='letters'){wrack(it,[.25],g);// 낮은 흰 렉 받침 + 초록 바오밥 + 크림 한 줄 로고 (화분 없음)
    const H=(x1-x0-.1)/(LOGO.tree.w+LOGO.stack.w),tw=LOGO.tree.w*H,sw=LOGO.stack.w*H,lx=cx-(tw+.1+sw)/2;// 2m: 바오밥 + AFRICA/FARM 두 줄
