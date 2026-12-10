@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>센트럴 평면·3D v19</title>
+<title>센트럴 평면·3D v20</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@900&display=swap">
 <style>
 :root{--bg:#F5F0E8;--card:#FFFDF8;--ink:#2A211B;--sub:#76675B;--line:#E2D7C7;--accent:#B8643C}
@@ -47,8 +47,8 @@ td:last-child{text-align:right;color:var(--ink);font-weight:700}
 <main>
 <header>
 <small>AFRICA FARM · 더현대 서울 B2 CENTRAL · 12.31(목) – 1.6(수)</small>
-<h1>일자 로고 3m · 렉 셋백 30cm · v19</h1>
-<p class="lead">v18에서 입체 로고를 가로 3m 일자로 키웠어요: 받침(테이블) 15cm + 로고(바오밥) 높이 70cm = 바닥에서 85cm, AFRICA FARM 글자 약 27cm. 양옆 흰 렉 30cm 셋백, 섬 안 직원 4명. 평면도 파란 숫자 = 통로 폭(mm). <a href="renders.html">Blender 렌더 →</a> · 이전 판: <a href="v18.html">v18(로고 2m)</a> · <a href="v17.html">v17</a></p>
+<h1>양옆 렉 3단 · 6.5m · v20</h1>
+<p class="lead">v19에서 양옆 흰 렉을 3단으로 줄이고(위 선반 제거), 앞뒤 끝도 30cm만 띄워 길이 6.5m로 늘렸어요. 입체 로고 가로 3m(받침 15cm + 로고 70cm), 섬 안 직원 4명. 평면도 파란 숫자 = 통로 폭(mm). <a href="renders.html">Blender 렌더 →</a> · 이전 판: <a href="v19.html">v19</a> · <a href="v18.html">v18</a></p>
 </header>
 <div class="tabs" id="tabs"></div>
 
@@ -92,7 +92,7 @@ const KIND={
  pack:{fill:'#FBE3CC',name:'포장 (흰 렉 + 상판)'},
  pick:{fill:'#FFF4D6',name:'픽업대 (흰 렉)'},
  hero:{fill:'#E6EEE2',name:'대품 렉 (흰 렉 2단, 지하철 쪽)'},
- rack:{fill:'#FFFFFF',name:'흰 렉 (아농 팝업 렉, 3단 + 위 선반)'},
+ rack:{fill:'#FFFFFF',name:'흰 렉 (아농 팝업 렉, 3단)'},
  fig:{fill:'#EEF2F7',name:'피규어 + 화분 (흰 렉 0.75m)'},
  letters:{fill:'#FFFDF8',name:'입체 로고 (낮은 흰 렉 위)'},
 };
@@ -103,20 +103,20 @@ const COMMON=[
  {k:'pick',x0:ISLAND.x0,x1:IN.x0,y0:IN.y0,y1:IN.y1-EXIT,h:.9,label:'픽업',vert:true},
  {k:'pick',x0:IN.x1,x1:ISLAND.x1,y0:IN.y0,y1:IN.y1,h:.9,label:'픽업',vert:true},
  {k:'hero',x0:ISLAND.x0,x1:ISLAND.x1,y0:IN.y1,y1:D,h:1.35,label:'대품 렉 → 지하철 쪽'},
- {k:'rack',x0:SB,x1:SB+RACK_D,y0:1.0,y1:6.1,h:1.35,label:'흰 렉 5.1m · 선물 세트',vert:true},
- {k:'rack',x0:W-SB-RACK_D,x1:W-SB,y0:1.0,y1:6.1,h:1.35,label:'흰 렉 5.1m · 입문 트레이',vert:true},
+ {k:'rack',x0:SB,x1:SB+RACK_D,y0:SB,y1:D-SB,h:.9,label:'흰 렉 6.5m (3단) · 선물 세트',vert:true},
+ {k:'rack',x0:W-SB-RACK_D,x1:W-SB,y0:SB,y1:D-SB,h:.9,label:'흰 렉 6.5m (3단) · 입문 트레이',vert:true},
  {k:'fig',x0:2.2,x1:3.45,y0:1.7,y1:2.15,h:.75,label:'피규어 + 화분'},
  {k:'fig',x0:4.65,x1:5.9,y0:1.7,y1:2.15,h:.75,label:'피규어 + 화분'},
  {k:'letters',x0:2.55,x1:5.55,y0:.1,y1:.5,h:.85,label:'🌳 AFRICA FARM 3m'},
 ];
-const VARIANTS={n:{tab:'v19',title:'v19 · 일자 로고 3m · 렉 셋백 30cm · 직원 4명 · 통로 폭 (파란 숫자, mm)',items:[],
-  idea:'집기는 전부 아농 팝업 때 쓴 흰 철제 렉(3단 + 위 선반). 기둥을 감싼 섬: 앞 가로 열 = 계산(왼쪽 반) + 포장(오른쪽 반), 양옆 = 픽업대, 뒤 = 대품 렉(지하철 쪽), 기둥 둘레 = 직원 통로, 왼쪽 뒤 = 직원 출입구. 섬 앞 피규어 + 화분 렉 2열, 메인 통로 쪽 입체 로고 가로 3m 일자(받침 15cm + 바오밥 70cm, 진녹 + AFRICA FARM 흰색, 화분 없음), 양옆 흰 렉 5.1m.',
+const VARIANTS={n:{tab:'v20',title:'v20 · 양옆 렉 3단 6.5m · 일자 로고 3m · 직원 4명 · 통로 폭 (파란 숫자, mm)',items:[],
+  idea:'집기는 전부 아농 팝업 때 쓴 흰 철제 렉(3단 + 위 선반). 기둥을 감싼 섬: 앞 가로 열 = 계산(왼쪽 반) + 포장(오른쪽 반), 양옆 = 픽업대, 뒤 = 대품 렉(지하철 쪽), 기둥 둘레 = 직원 통로, 왼쪽 뒤 = 직원 출입구. 섬 앞 피규어 + 화분 렉 2열, 메인 통로 쪽 입체 로고 가로 3m 일자(받침 15cm + 바오밥 70cm, 진녹 + AFRICA FARM 흰색, 화분 없음), 양옆 흰 렉 6.5m(3단).',
   pro:['집기가 한 종류(흰 렉)라 통일감 + 기존 자산 재사용','계산 → 포장 → 양옆 픽업으로 흐름이 한 방향','메인 통로 정면 = 입체 로고 + 피규어 렉'],
   con:['계산·포장 앞 ↔ 피규어 렉 1.27m (가이드 1.8m, MD 확인)','렉 깊이 0.45m 가정 (실측 필요)','기둥 둘레 직원 통로 0.6m'],
   photo:'메인 통로에서 입체 로고 정면'}};
 function clearOf(v){return [['계산·포장 앞 ↔ 피규어 렉 (가이드 1.8, MD 확인)',ISLAND.y0-2.15,1.2],['피규어 렉 ↔ 로고',1.7-.5,1.2],['피규어 렉 사이',4.65-3.45,1.2],['픽업대 앞 (옆 통로, 가이드 1.8)',ISLAND.x0-SB-RACK_D,1.2],
   ['기둥 둘레 직원 통로',Math.min(RING.front,RING.side,RING.back),.6],['직원 나가는 구멍',EXIT,.55],
-  ['메인 쪽 입구 (로고 옆)',2.55,1.2],['흰 렉 ↔ 피규어 렉',2.2-SB-RACK_D,1.2],['흰 렉 셋백',SB,.3],['로고 ↔ 피규어 렉',1.7-.5,1.2]]}
+  ['메인 쪽 입구 (흰 렉 ↔ 로고)',2.55-SB-RACK_D,1.2],['흰 렉 ↔ 피규어 렉',2.2-SB-RACK_D,1.2],['흰 렉 셋백',SB,.3],['로고 ↔ 피규어 렉',1.7-.5,1.2]]}
 const OUTLETS=[[1.7,6.72],[6.4,6.72],[3.08,5.04],[5.07,5.04],[3.08,.64],[5.07,.64],[.38,2.27]];
 function planSVG(v){
  const items=COMMON.concat(VARIANTS[v].items);
@@ -163,13 +163,13 @@ function legendHTML(){return Object.values(KIND).map(k=>`<span><i style="backgro
 
 // v16: 입체 로고 2m(두 줄 묶음), 통로 폭 표기. [x1,y1,x2,y2,'라벨'] (평면 좌표 m)
 const AISLES=[
- [0,.3,2.55,.3,'2,550'],[5.55,.3,8.1,.3,'2,550'],
+ [.75,.4,2.55,.4,'1,800'],[5.55,.4,7.35,.4,'1,800'],
  [2.4,.5,2.4,1.7,'1,200'],
  [.75,1.93,2.2,1.93,'1,450'],[3.45,1.93,4.65,1.93,'1,200'],[5.9,1.93,7.35,1.93,'1,450'],
  [3.2,2.15,3.2,3.423,'1,270'],[4.9,2.15,4.9,3.423,'1,270'],
  [.75,4.75,2.35,4.75,'1,600'],[5.75,4.75,7.35,4.75,'1,600'],[0,3.5,.3,3.5,'300'],[7.8,3.5,8.1,3.5,'300'],
- [0,6.65,2.35,6.65,'2,350'],[5.75,6.65,8.1,6.65,'2,350'],
- [.52,0,.52,1.0,'1,000'],[.52,6.1,.52,7.1,'1,000'],[7.58,0,7.58,1.0,'1,000'],[7.58,6.1,7.58,7.1,'1,000'],
+ [.75,6.65,2.35,6.65,'1,600'],[5.75,6.65,7.35,6.65,'1,600'],
+ [.52,0,.52,.3,'300'],[.52,6.8,.52,7.1,'300'],[7.58,0,7.58,.3,'300'],[7.58,6.8,7.58,7.1,'300'],
  [2.8,4.25,3.5,4.25,'700'],[4.05,3.873,4.05,4.473,'600'],[4.05,5.573,4.05,6.173,'600'],
 ];
 
@@ -281,9 +281,8 @@ function buildBooth(v){
    othonna(cx-1.2,.9,z0+.3,.75,g,POTS[1]);kikko(cx-.3,.9,z0+.3,.7,g,POTS[0]);othonna(cx+.7,.9,z0+.3,.7,g,POTS[3]);kikko(cx+1.45,.9,z0+.3,.6,g,POTS[2]);
    [-1.4,-.6,.2,1.0].forEach(dx=>pots.push({x:cx+dx,z:(r.z0+r.z1)/2,y:r.y,r:.05,h:.08,col:POTS[1],flower:2}));tree(cx+.6,r.y,(r.z0+r.z1)/2,.45,g,POTS[0]);
    fillPots(pots,x0,x1,z0,z1-.25,.45,.2,.4);fillPots(pots,x0,x1,z0,z1-.25,.08,.2,.2)}
-  else if(it.k==='rack'){const sd=it.x0<1?-1:1,r=wrack(it,[.08,.45,.9],g,sd<0?'-x':'+x');
-   fillPots(pots,x0,x1,z0,z1,.9,.15,.6,(x,z)=>sd<0?x<r.x1+.03:x>r.x0-.03);fillPots(pots,x0,x1,z0,z1,.45,.15,.45);fillPots(pots,x0,x1,z0,z1,.08,.14,.15);
-   fillPots(pots,r.x0,r.x1,z0,z1,r.y,.2,.7);
+  else if(it.k==='rack'){const sd=it.x0<1?-1:1;wrack(it,[.08,.45,.9],g);// 12/10: 위 선반 빼고 3단
+   fillPots(pots,x0,x1,z0,z1,.9,.15,.6);fillPots(pots,x0,x1,z0,z1,.45,.15,.45);fillPots(pots,x0,x1,z0,z1,.08,.14,.15);
    plane(1.6,.16,mk(it.label.split('·')[1].trim(),'','#FFFDF8','#2A211B'),sd<0?x1+.004:x0-.004,.72,PZ(3.55),sd<0?Math.PI/2:-Math.PI/2,g)}
   else if(it.k==='fig'){wrack(it,[.08,.4,.75],g);[['#B9B6B0','#E9E1D2','#4A4744'],['#E9E1D2','#2B2927'],['#4A4744'],['#B9B6B0','#E9E1D2'],['#E9E1D2','#4A4744','#B9B6B0']].forEach((cs,i)=>catPot(cx-.48+i*.24,.75,cz+.09,cs,POTS[i%4],g));
    for(let x=x0+.08;x<x1-.05;x+=.14)pots.push({x,z:cz-.13,y:.75,r:.05,h:.08,col:POTS[Math.floor((x+5)*9)%POTS.length],flower:2});
